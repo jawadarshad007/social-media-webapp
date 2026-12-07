@@ -1,0 +1,20 @@
+Project like Instagram clone where user registered, than login and create posts and like posts.
+
+                          Basics Features 
+Authentication==>
+    => register
+    => login
+    => logout(token blacklisting) imp topic.   
+    => OTP based registration (may bi in that project)  
+
+
+Post==>
+    => create
+    => can see the feed 
+    => like posts
+    => save posts
+    
+
+users==>
+    => followers
+    => following
