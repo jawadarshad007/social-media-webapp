@@ -34,4 +34,5 @@ user={
 } 
 
 
-than we create register api
+Controllers folder ma logics hotn hn, APIs ki jitne bhi callback functions hn wo kabi bhi auth.routes.js file ma nai hote.
+Ap API create krte ho auth.router.js file ka andr and in APIs ka login app auth.Controllers.js file ka andr likhte ho
