@@ -1,6 +1,7 @@
 const userModel = require("../models/user.model")
 const crypto = require("crypto")
 const jwt = require("jsonwebtoken")
+const bcrypt = require("bcryptjs") // this package used to hash your password 
 
 
 
@@ -38,9 +39,8 @@ async function registerController(req,res){
         })
     }
 
-
-    const hash = crypto.createHash('sha256').update(password).digest('hex')
-
+                            // here 10 is called the Salt Rounds (Cost Factor).mean kitne layer of hashing ap ko perform krne ha                                   
+    const hash =await bcrypt.hash(password, 10)
     const user = await userModel.create({
         username,
         email,
@@ -104,9 +104,9 @@ async function loginController(req,res){
         })
     }
 
-    const hash = crypto.createHash('sha256').update(password).digest('hex')
+    
 
-    const isPasswordValid = hash == user.password
+    const isPasswordValid = await bcrypt.compare(password, user.password) // it first covert login password to hash, than compare to your current password 
 
     if(!isPasswordValid){
         res.status(401).json({
