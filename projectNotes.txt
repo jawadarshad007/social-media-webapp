@@ -2,7 +2,7 @@ Project like Instagram clone where user registered, than login and create posts 
 
                           Basics Features 
 Authentication==>
-    => register
+    => register(1. user ka data db ma save krna 2. token user ko dena)
     => login
     => logout(token blacklisting) imp topic.   
     => OTP based registration (may bi in that project)  
@@ -18,3 +18,20 @@ Post==>
 users==>
     => followers
     => following
+
+
+
+
+
+
+User schema
+user={
+    username: Stirng
+    email: Stirng
+    password: Stirng
+    bio: Stirng
+    profileImage:Stirng
+} 
+
+
+than we create register api
