@@ -1,6 +1,7 @@
 const postModel = require("../models/post.model")
 const ImageKit = require("@imagekit/nodejs")
 const {toFile} = require("@imagekit/nodejs")
+const jwt = require("jsonwebtoken")
 
 
 
@@ -11,13 +12,52 @@ const imagekit = new ImageKit({
 async function createPostController(req,res){
     // console.log(req.body, req.file) // client side sa file, server pr hm req.file ma recieve krte hn.
 
+    const token = req.cookies.token
+
+    if(!token){
+        return res.status(401).json({
+            message: "Token not provided, Unauthorized access"
+        })
+    }
+
+    //agr token mil gya to iss ma sa hme data niklana ha
+    
+    let decoded = null;
+    try {
+        decoded = jwt.verify(token, process.env.JWT_SECRET)// ya wohi same data return kre ga, jo app na token create krte waqt behja tha and ya token ko verify bhi krta ha, on JWT_SECRET agr token wrong hoa to error bhejta ha 
+    // console.log(decoded)
+    } catch (error) {
+        return res.status(401).json({
+            message: "User not authorized"
+        })
+    }
+
+
     // this code send image from server to imagekit
     const file =await imagekit.files.upload({
         file: await toFile(Buffer.from(req.file.buffer), "file"),
-        fileName: "Test"
+        fileName: "Test",
+        folder: "social-media-webapp"
     })
 
-    res.send(file)
+    // res.send(file)
+    // console.log(file.url)
+
+
+    const post = await postModel.create({
+        caption: req.body.caption,
+        imgUrl: file.url,
+        user: decoded.id
+    })
+
+    res.status(201).json({
+        message: "Post created successfully.",
+        post
+    })
+
+
+
+    
 }
 
 
