@@ -18,4 +18,11 @@ postRouter.post("/",upload.single("image"), postController.createPostController)
 postRouter.get("/", postController.getPostController)
 
 
+
+
+// get   /api/posts/details/:postId
+// return details about specific post with the id, also checks weather the post belong to the user that the request come from
+postRouter.get("/details/:postId", postController.getPostDetailsController)
+
 module.exports = postRouter;
+
