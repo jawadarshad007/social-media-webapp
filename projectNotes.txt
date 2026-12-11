@@ -64,3 +64,14 @@ famous cloud storage provider
 1. S3 provided by AWS
 2. imagekit
 3. cloudinary
+
+
+
+---------------------Middleware--------------------
+hmare post.Controller.js ma 3 apis hn, in sab  ma hm pahle token get kr rahn hn , then token exist krta bhi ha ya nai ya chk krna than token verify krna and is ma sa data nikalna , ya sab code repitition ho raha ha. and is ka solution ha Middleware.
+
+Pahle flow ya hota tha(hme POST /api/posts/ ki example la rahn hn) same with other APIs
+ app.js => postRouter => POST /api/posts/  => createPostController
+
+Now after Middleware
+ app.js => postRouter => POST /api/posts/ => identifyUser(Middleware function)  => createPostController
