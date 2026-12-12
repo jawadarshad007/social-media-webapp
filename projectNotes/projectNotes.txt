@@ -86,3 +86,8 @@ Now after Middleware
 //mongodb ma aik id 12-bytes ki space laate ha and aik user ka agr millions ma followers hn to srf is ka ids ka size GBs ma ponch jata ha, and mongodb ka aik document ka size 16MB maximum hota ha.
 // Here solution is Edge collection
 An Edge Collection is a separate collection that stores relationships between two documents.
+
+
+
+
+Hm koi bhi validation lagade hn API ma , isko darasal 4Layers pa implement krna hota ha 1)frontend 2)Express Validator 3)Controller level pa 4)Schema/database level pa
