@@ -22,16 +22,30 @@ async function followUserController(req, res) {
         })
     }
 
-    const isAlreadyFollowing = await followModel.findOne({
+    const existingFollow = await followModel.findOne({
         follower: followerUsername,
         followee: followeeUsername
     })
     
-    if(isAlreadyFollowing){
-       return res.status(409).json({
-            message: `You are already following ${followeeUsername}`,
-            follow: isAlreadyFollowing
+    if(existingFollow){
+       
+        if(existingFollow.status === "pending"){
+             return res.status(409).json({
+            message: "Follow request already sent"
         })
+       }
+
+       if(existingFollow.status === "accepted"){
+            return res.status(409).json({
+                message: `You are already following ${followeeUsername}`
+            })
+       }
+
+      if (existingFollow.status === "rejected") {
+        return res.status(409).json({
+            message: "Your previous follow request was rejected"
+        });
+        }
     }
 
 
@@ -42,11 +56,92 @@ async function followUserController(req, res) {
     })
 
     res.status(201).json({
-        message: `${followerUsername} is now following ${followeeUsername}`,
+       message: `Follow request sent to ${followeeUsername}`,
         follow: followRecord 
     })
     
 }
+
+
+
+async function getFollowRequestsController(req, res){
+
+    const username = req.user.username;
+
+
+   const followRequests = await followModel.find({
+        followee: username,
+        status: "pending"
+    })
+
+     return res.status(200).json({
+        message: "Follow requests fetched successfully",
+        requests: followRequests
+    })
+}
+
+
+
+
+async function acceptFollowRequestController(req, res){
+
+     const username = req.user.username;
+     const requestId = req.params.requestId;
+
+
+     const followRequest = await followModel.findOne({
+        _id: requestId,
+        followee: username,
+        status: "pending"
+     })
+
+     if (!followRequest) {
+        return res.status(404).json({
+            message: "Pending follow request not found"
+        });
+    }
+
+
+    followRequest.status = "accepted"
+    await followRequest.save()
+
+    return res.status(200).json({
+        message: "Follow request accepted successfully",
+        follow: followRequest
+    });
+}
+
+
+
+async function rejectFollowRequestController(req, res) {
+
+    const username = req.user.username;
+    const requestId  = req.params.requestId;
+
+    const followRequest = await followModel.findOne({
+        _id: requestId,
+        followee: username,
+        status: "pending"
+    });
+
+    if (!followRequest) {
+        return res.status(404).json({
+            message: "Pending follow request not found"
+        });
+    }
+
+    followRequest.status = "rejected";
+
+    await followRequest.save();
+
+    return res.status(200).json({
+        message: "Follow request rejected successfully",
+        follow: followRequest
+    });
+}
+
+
+
 
 
 
@@ -58,11 +153,12 @@ async function unFollowUserController(req, res) {
 
     const isUserFollowing = await followModel.findOne({
         follower: followerUsername,
-        followee: followeeUsername
+        followee: followeeUsername,
+        status: "accepted"
     })
 
     if(!isUserFollowing){
-        return res.status(200).json({
+        return res.status(404).json({
             message: `You are not following ${followeeUsername}`
         })
     }
@@ -78,5 +174,8 @@ async function unFollowUserController(req, res) {
 
 module.exports = {
     followUserController,
+    getFollowRequestsController,
+    acceptFollowRequestController,
+    rejectFollowRequestController,
     unFollowUserController
 }

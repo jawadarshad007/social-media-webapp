@@ -13,6 +13,19 @@ userRouter.post("/follow/:username", identifyUser ,userController.followUserCont
 
 
 
+userRouter.get("/follow/requests", identifyUser, userController.getFollowRequestsController)
+
+
+
+
+userRouter.patch("/follow/accept/:requestId", identifyUser, userController.acceptFollowRequestController)
+
+
+userRouter.patch("/follow/reject/:requestId", identifyUser, userController.rejectFollowRequestController)
+
+
+
+
 userRouter.post("/unfollow/:username", identifyUser, userController.unFollowUserController)
 
 module.exports = userRouter;
