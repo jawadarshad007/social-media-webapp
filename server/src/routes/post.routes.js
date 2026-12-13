@@ -25,5 +25,11 @@ postRouter.get("/", identifyUser , postController.getPostController)
 // return details about specific post with the id, also checks weather the post belong to the user that the request come from
 postRouter.get("/details/:postId", identifyUser , postController.getPostDetailsController)
 
+
+
+// POST /api/posts/like/:postId
+//like a post with the id provided in the request params
+postRouter.post("/like/:postId", identifyUser , postController.likePostController)
+
 module.exports = postRouter;
 

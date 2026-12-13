@@ -7,9 +7,12 @@ const identifyUser = require("../middlewares/auth.middleware")
 const userRouter = express.Router()
 
 
-// POST /api/users/follow/:userId   
-// this api follow a user  and its access is Private
+// @routes=> POST /api/users/follow/:username  
+// @description=>this api follow a user  and its access is Private
 userRouter.post("/follow/:username", identifyUser ,userController.followUserController)
 
+
+
+userRouter.post("/unfollow/:username", identifyUser, userController.unFollowUserController)
 
 module.exports = userRouter;

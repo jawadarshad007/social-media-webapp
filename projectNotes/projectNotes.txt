@@ -91,3 +91,7 @@ An Edge Collection is a separate collection that stores relationships between tw
 
 
 Hm koi bhi validation lagade hn API ma , isko darasal 4Layers pa implement krna hota ha 1)frontend 2)Express Validator 3)Controller level pa 4)Schema/database level pa
+
+
+
+Likes feature ka lia bhi hme alag sa edge collection banane parhe gye like follow feature

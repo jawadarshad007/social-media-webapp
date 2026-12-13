@@ -8,7 +8,6 @@ async function followUserController(req, res) {
     const followeeUsername = req.params.username; //like following(jis ko follow kia jaRha) username c
 
 
-    // 
     if(followerUsername == followeeUsername){
         return res.status(400).json({
             message: "You cannot follow yourself"
@@ -50,6 +49,34 @@ async function followUserController(req, res) {
 }
 
 
+
+async function unFollowUserController(req, res) {
+    
+    const followerUsername = req.user.username
+    const followeeUsername = req.params.username
+
+
+    const isUserFollowing = await followModel.findOne({
+        follower: followerUsername,
+        followee: followeeUsername
+    })
+
+    if(!isUserFollowing){
+        return res.status(200).json({
+            message: `You are not following ${followeeUsername}`
+        })
+    }
+
+    await followModel.findByIdAndDelete(isUserFollowing._id)
+
+    return res.status(200).json({
+            message: `You are unfollowed ${followeeUsername}`
+        })
+
+}
+
+
 module.exports = {
     followUserController,
+    unFollowUserController
 }
