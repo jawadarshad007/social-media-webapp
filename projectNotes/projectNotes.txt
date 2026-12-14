@@ -103,3 +103,17 @@ Likes feature ka lia bhi hme alag sa edge collection banane parhe gye like follo
 We need axios package to use backend APIs
 Axios byDefault browser ma cookie ka data set nai krne deta, jo hamare register wale API cookie ma data set krte ha.
 is ka solution ma hm isko aik object pass krte hn { withCredentials: true }
+
+---------------------Two types of Folder Structure in React:
+1)Layer Based Folder Structure: jis ma tamam components aik separate folder ma hotn hn and tamam pages aik separate folder ma hotn hn and jitne bhi service files hotn hn wo separate folder ma hotn hn.
+-This folder structure suits best in small application but not good for complex applications where no of components are 400 to 500 , no of pages are 100 to 200 etc....
+
+2)Feature Based Folder Structure in React
+    Used in Complex Projects
+    Is ma har aik Feature ka separate folder hota ha like Dashboard ka aik separate folder ho ga , authentication ka separate folder ho ga.
+    Agar aik functionality ka use multiple Features ko ha like aik api ha jo multiple Feature ma use hone ha to isko hm shared folder ma rakhn gyn.
+	
+    is ma hr feature ka ander 4 Layers hotn hn 1)ui => 2)hooks => 3)state => 4)apis
+
+//
+Feature ma UI layer sirf hooks sa communicate krte ha 
