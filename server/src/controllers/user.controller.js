@@ -74,6 +74,12 @@ async function getFollowRequestsController(req, res){
         status: "pending"
     })
 
+    if(!followRequests || followRequests.length === 0){
+        return res.status(404).json({
+            message: "No pending follow requests found"
+        })
+    }
+
      return res.status(200).json({
         message: "Follow requests fetched successfully",
         requests: followRequests

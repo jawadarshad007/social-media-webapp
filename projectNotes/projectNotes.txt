@@ -95,3 +95,11 @@ Hm koi bhi validation lagade hn API ma , isko darasal 4Layers pa implement krna 
 
 
 Likes feature ka lia bhi hme alag sa edge collection banane parhe gye like follow feature
+
+
+
+
+/////////////////CLient side
+We need axios package to use backend APIs
+Axios byDefault browser ma cookie ka data set nai krne deta, jo hamare register wale API cookie ma data set krte ha.
+is ka solution ma hm isko aik object pass krte hn { withCredentials: true }
