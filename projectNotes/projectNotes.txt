@@ -113,7 +113,33 @@ is ka solution ma hm isko aik object pass krte hn { withCredentials: true }
     Is ma har aik Feature ka separate folder hota ha like Dashboard ka aik separate folder ho ga , authentication ka separate folder ho ga.
     Agar aik functionality ka use multiple Features ko ha like aik api ha jo multiple Feature ma use hone ha to isko hm shared folder ma rakhn gyn.
 	
-    is ma hr feature ka ander 4 Layers hotn hn 1)ui => 2)hooks => 3)state => 4)apis
+    is ma hr feature ka ander 4 Layers hotn hn
+        1)ui
+         =>UI show krna user krna or navigate krwana
+        
+         2)hooks
+        =>Manage krna state and api layers ko
+
+        3)state 
+        =>State Managment krna 
+        => loading state manage krna
+        => User ki state manage krna like user login ha ka nai
+        => error handling 
+
+        4)apis
+        => Backend sa communicate krna
 
 //
 Feature ma UI layer sirf hooks sa communicate krte ha 
+Strict Layer Rules
+UI can talk to:
+Hooks
+Hooks can talk to:
+State
+API
+State can talk to:
+Nothing (pure storage)
+API can talk to:
+Backend only
+No skipping layers.
+--------------also see notes of react-architecture.md

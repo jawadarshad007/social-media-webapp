@@ -8,7 +8,7 @@ const Login = () => {
   const [username, setUsername] = useState("")
   const [password, setPassword] = useState("")
 
-  const { handleLogin, loading } = useAuth()
+  const { handleLogin, loading, user } = useAuth()
   const navigate = useNavigate()
 
   if(loading){
@@ -18,14 +18,14 @@ const Login = () => {
   }
   
 
-  function handleSubmit(e){
+  async function handleSubmit(e){
     e.preventDefault()
 
-    handleLogin(username, password)
+    await handleLogin(username, password)
     .then((res)=>{
-      console.log(res)
+      console.log("User LoggedIn" +res)
       navigate("/")
-    })
+    }) 
    
   }
 
