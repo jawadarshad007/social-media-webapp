@@ -96,7 +96,7 @@ async function loginController(req,res){
                 email: email
             }
         ]
-    })
+    }).select("+password") // jis password ko hm na schema ma read krne sa roka tha, ya isse bhi force krta ha ka isko select kr ka laho
 
 
     if(!user){

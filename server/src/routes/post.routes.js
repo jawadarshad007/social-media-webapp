@@ -31,5 +31,11 @@ postRouter.get("/details/:postId", identifyUser , postController.getPostDetailsC
 //like a post with the id provided in the request params
 postRouter.post("/like/:postId", identifyUser , postController.likePostController)
 
+
+
+// GET api/posts/feed
+// this Api gets all the posts in the DB, its access is private
+postRouter.get("/feed", identifyUser, postController.getFeedController)
+
 module.exports = postRouter;
 

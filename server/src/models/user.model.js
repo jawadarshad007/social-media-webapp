@@ -13,7 +13,8 @@ const userSchema = new mongoose.Schema({
     },
     password: {
         type: String,
-        required: [true, "Password is required"]
+        required: [true, "Password is required"],
+        select: false // is saa ab ap DB sa password read hi nai kr skahte.
     },
     bio: String,
     profileImage:{
