@@ -2,7 +2,7 @@ import { RouterProvider } from "react-router"
 import { routes } from "./routes"
 import "./features/shared/global.scss"
 import { AuthProvider } from "./features/auth/auth.context"
-
+import { PostContextProvider } from "./features/posts/post.context"
 
 
 
@@ -12,7 +12,9 @@ function App() {
     <>
     {/* / is ka andr ka data puri react application ko access ho ga */}
     <AuthProvider>  
-     <RouterProvider router={routes} />
+        <PostContextProvider>
+          <RouterProvider router={routes} />
+        </PostContextProvider>
     </AuthProvider>
     </>
   )
