@@ -2,6 +2,8 @@ import { useEffect } from "react"
 import Post from "../components/Post"
 import { usePost } from "../hook/usePost"
 import "../style/Feed.scss"
+import Nav from "../../shared/components/Nav"
+
 
 const Feed = () => {
 
@@ -21,6 +23,7 @@ const Feed = () => {
 
   return (
    <main className='feed-page'>
+    <Nav/>  
     <div className="feed">
         <div className="posts">
         

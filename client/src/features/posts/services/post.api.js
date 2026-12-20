@@ -13,3 +13,13 @@ export async function getFeed() {
 
 
 
+export async function  createPost(imageFile, caption){
+    // axios sa jab app ko frontend sa backend ma jab file bejhne hote ha, than you have to create formData 
+    const formData = new FormData()
+    formData.append("image", imageFile)
+    formData.append("caption", caption)
+
+
+    const responce = await api.post('/', formData)
+    return responce.data
+}

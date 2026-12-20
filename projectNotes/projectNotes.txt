@@ -143,3 +143,13 @@ API can talk to:
 Backend only
 No skipping layers.
 --------------also see notes of react-architecture.md
+
+
+
+
+
+
+
+
+
+
