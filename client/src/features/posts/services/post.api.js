@@ -4,11 +4,13 @@ const api = axios.create({
     baseURL: "http://localhost:3000/api/posts",
     withCredentials: true
 })
+
+
+
 export async function getFeed() {
 
     const responce = await api.get("/feed")
-    return responce.data
-     
+    return responce.data 
 }
 
 
@@ -19,7 +21,19 @@ export async function  createPost(imageFile, caption){
     formData.append("image", imageFile)
     formData.append("caption", caption)
 
-
     const responce = await api.post('/', formData)
     return responce.data
+}
+
+export async function likePost(postId) {
+    
+    const responce = await api.post("/like/" + postId)
+    return responce.data;
+}
+
+
+export async function unLikePost(postId) {
+    
+    const responce = await api.post("/unLike/" + postId)
+    return responce.data;
 }

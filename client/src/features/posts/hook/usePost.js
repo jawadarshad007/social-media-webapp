@@ -1,7 +1,7 @@
 
 
 import { useContext, useEffect } from "react";
-import { createPost, getFeed } from "../services/post.api";
+import { createPost, getFeed, likePost, unLikePost } from "../services/post.api";
 import { PostContext } from "../post.context";
 
 export const usePost = ()=>{
@@ -29,9 +29,22 @@ export const usePost = ()=>{
 
     }
 
+
+    const handleLike = async(postId) =>{
+
+        const data = await likePost(postId)
+        await handleGetFeed()
+    }
+
+    const handleUnLike = async(postId) =>{
+
+        const data = await unLikePost(postId)
+         await handleGetFeed()
+    }
+
     useEffect(()=>{
           handleGetFeed()
     }, [])
     
-     return {loading, feed, post, handleGetFeed, handleCreatePost}
+     return {loading, feed, post, handleGetFeed, handleCreatePost, handleLike, handleUnLike}
  }
