@@ -178,10 +178,63 @@ async function unFollowUserController(req, res) {
 }
 
 
+async function getFollowersController(req, res){
+
+    const username = req.user.username;
+
+    const followRecords = await followModel.find({
+        followee: username,
+        status: "accepted"
+    })
+
+    const followerUsername = followRecords.map( record => record.follower );
+
+
+    const followers = await userModel.find({
+        username : {$in:  followerUsername} // $in operator mean Mujhe woh users find karke do jin ka username is array mein present hai.        
+    }).select("username bio profileImage") // means user document ki sirf ye 3 properties chahiye
+
+
+    return res.status(200).json({
+        message: "Followers fetched successfully",
+        count: followers.length,
+        followers
+    });
+
+}
+
+
+async function getFollowingController(req, res){
+
+    const username = req.user.username;
+
+    const followRecords = await followModel.find({
+        follower: username,
+        status: "accepted"
+    })
+
+
+    const followingUsernames = followRecords.map( record => record.followee)
+
+    const following  = await userModel.find({
+        username: {$in: followingUsernames}
+    }).select("username bio profileImage")
+
+
+      return res.status(200).json({
+        message: "Following fetched successfully",
+        count: following.length,
+        following
+    });
+}
+
 module.exports = {
     followUserController,
     getFollowRequestsController,
     acceptFollowRequestController,
     rejectFollowRequestController,
-    unFollowUserController
+    unFollowUserController,
+    getFollowersController,
+    getFollowingController
+
 }

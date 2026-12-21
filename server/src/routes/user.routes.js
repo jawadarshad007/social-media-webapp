@@ -28,4 +28,14 @@ userRouter.patch("/follow/reject/:requestId", identifyUser, userController.rejec
 
 userRouter.post("/unfollow/:username", identifyUser, userController.unFollowUserController)
 
+
+userRouter.get("/followers", identifyUser, userController.getFollowersController)
+
+
+userRouter.get("/following", identifyUser, userController.getFollowingController)
+
+
+
+
+
 module.exports = userRouter;
